@@ -63,7 +63,7 @@ final class Module extends DescendancyChartModule implements ModuleAssetUrlInter
     /**
      * The version of the module. It names the bundle file of the chart script.
      */
-    public const string CUSTOM_VERSION = '2.8.1';
+    public const string CUSTOM_VERSION = '2.8.2-dev';
 
     /**
      * Webtrees renders this URL as the "For more information, see …" link
