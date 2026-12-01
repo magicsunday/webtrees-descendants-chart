@@ -77,7 +77,7 @@ Typically, to install with [composer](https://getcomposer.org/), just run the fo
 from the root of your Webtrees installation.
 
 ```shell
-composer require magicsunday/webtrees-descendants-chart --update-no-dev
+composer require magicsunday/webtrees-descendants-chart --with-dependencies --update-no-dev
 ```
 
 The module will automatically install into the ``modules_v4`` directory of your webtrees installation. 
@@ -95,7 +95,7 @@ Then follow the steps described in [configuration](#configuration) and [usage](#
 If you are using the development version of Webtrees (main branch), you may also need to install the development
 version of the module. For this, please use the following command:
 ```shell
-composer require magicsunday/webtrees-descendants-chart:dev-main --update-no-dev
+composer require magicsunday/webtrees-descendants-chart:dev-main --with-dependencies --update-no-dev
 ```
 
 
@@ -139,7 +139,7 @@ $loader->addPsr4(
 > Both ways are overwritten by every module update, so you must redo them after
 > each upgrade. For a maintenance-free install **without** Composer, use the
 > [asset zip](#manual-installation) (it bundles all dependencies). Inside a
-> **Composer-managed** webtrees, prefer `composer require magicsunday/webtrees-descendants-chart:dev-main`
+> **Composer-managed** webtrees, prefer `composer require magicsunday/webtrees-descendants-chart:dev-main --with-dependencies`
 > — see [Using Composer](#using-composer).
 
 
@@ -147,7 +147,7 @@ $loader->addPsr4(
 To update to the latest version:
 
 - **Manual installation**: From the [latest release](https://github.com/magicsunday/webtrees-descendants-chart/releases/latest) **Assets** section, download `webtrees-descendants-chart.zip` (not "Source code (zip)"), **delete the old `modules_v4/webtrees-descendants-chart` folder first**, and extract the new one. Extracting on top of an existing folder leaves stale files behind that can clash with the new release (a common cause of `Interface … not found` errors after an update).
-- **Composer**: Run `composer update magicsunday/webtrees-descendants-chart --update-no-dev`.
+- **Composer**: Run `composer update magicsunday/webtrees-descendants-chart --with-dependencies --no-dev`.
 - **Git**: Run `git pull` inside the `modules_v4/webtrees-descendants-chart` directory, then re-apply your source step (see [Using Git](#using-git)).
 
 
