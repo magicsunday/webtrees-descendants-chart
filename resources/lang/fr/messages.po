@@ -31,7 +31,7 @@ msgstr "Abréger d'abord les noms de famille"
 
 #: src/Configuration.php:335
 msgid "All descendants"
-msgstr ""
+msgstr "Tous les descendants"
 
 #: src/Module.php:139
 msgid "An overview of an individual’s descendants."
@@ -60,7 +60,7 @@ msgstr "Naissance: %s"
 
 #: resources/views/modules/descendants-chart/page.phtml:112
 msgid "Center chart on this person"
-msgstr ""
+msgstr "Centrer le graphique sur cette personne"
 
 #: resources/views/modules/components/buttonbar/help-button.phtml:27
 msgid "Click and drag"
@@ -72,7 +72,7 @@ msgstr "Cliquer sur une personne"
 
 #: resources/views/modules/components/buttonbar/help-button.phtml:24
 msgid "Click or Enter on a person"
-msgstr ""
+msgstr "Cliquez sur une personne ou appuyez sur la touche Entrée"
 
 #: resources/views/modules/descendants-chart/config.phtml:27
 msgid "Control panel"
@@ -100,7 +100,7 @@ msgstr "Décédé"
 
 #: resources/views/modules/descendants-chart/form/display.phtml:37
 msgid "Descendant line"
-msgstr ""
+msgstr "Lignée descendante"
 
 #: src/Module.php:128 src/Module.php:240
 msgid "Descendants chart"
@@ -117,7 +117,7 @@ msgstr ""
 
 #: resources/views/modules/components/buttonbar/help-button.phtml:25
 msgid "Details panel"
-msgstr ""
+msgstr "Panneau « Détails »"
 
 #: src/Facade/DataFacade.php:382
 #, php-format
@@ -126,7 +126,7 @@ msgstr "Décès: %s"
 
 #: resources/views/modules/descendants-chart/form/display.phtml:24
 msgid "Display"
-msgstr ""
+msgstr "Affichage"
 
 #: resources/views/modules/descendants-chart/form/details.phtml:35
 msgid ""
@@ -134,6 +134,9 @@ msgid ""
 "enlarges the individuals' respective boxes to create the necessary space for "
 "the display."
 msgstr ""
+"Affiche le nom alternatif d'une personne, le cas échéant. Cela agrandit "
+"simultanément les cases respectives des personnes afin de créer l'espace "
+"nécessaire à l'affichage."
 
 #: resources/views/modules/components/buttonbar.phtml:30
 msgid "Export as PNG"
@@ -146,7 +149,7 @@ msgstr "Exporter en SVG"
 #: resources/views/modules/descendants-chart/config.phtml:52
 msgctxt "webtrees-descendants-chart"
 msgid "General"
-msgstr ""
+msgstr "Général"
 
 #: resources/views/modules/descendants-chart/form/generations.phtml:22
 msgid "Generations"
@@ -193,7 +196,7 @@ msgstr "Noms d'épouse"
 
 #: src/Configuration.php:337
 msgid "Maternal line (mother to child)"
-msgstr ""
+msgstr "Lignée maternelle (de la mère à l'enfant)"
 
 #: resources/views/modules/descendants-chart/config.phtml:27
 msgid "Modules"
@@ -201,7 +204,7 @@ msgstr ""
 
 #: resources/views/modules/components/buttonbar/help-button.phtml:23
 msgid "Move between the persons"
-msgstr ""
+msgstr "Passer d’une personne à l’autre"
 
 #: resources/views/modules/components/buttonbar/help-button.phtml:27
 msgid "Move the chart"
@@ -217,7 +220,7 @@ msgstr "Abréviation du nom lorsque l'espace est limité"
 
 #: resources/views/modules/descendants-chart/page.phtml:110
 msgid "No details are available for this person."
-msgstr ""
+msgstr "Aucun détail n’est disponible concernant cette personne."
 
 #: resources/views/modules/descendants-chart/form/behavior.phtml:29
 msgid "Open individual in new browser window/tab"
@@ -225,17 +228,20 @@ msgstr "Ouvrir la personne dans une nouvelle fenêtre/onglet du navigateur"
 
 #: resources/views/modules/descendants-chart/page.phtml:111
 msgid "Open individual page"
-msgstr ""
+msgstr "Ouvrir la page de l'individu(e)"
 
 #: resources/views/modules/descendants-chart/form/behavior.phtml:35
 msgid ""
 "Open the current individual's detail page in a new browser window/tab when "
 "it's left-clicked, otherwise the current window/tab is used."
 msgstr ""
+"Ouvrez la page de détails de la personne concernée dans une nouvelle fenêtre "
+"ou un nouvel onglet du navigateur lors d’un clic gauche ; dans le cas "
+"contraire, la fenêtre ou l’onglet actuel(le) est utilisé(e)."
 
 #: resources/views/modules/components/buttonbar/help-button.phtml:25
 msgid "Open the individual page or center the chart on the person"
-msgstr ""
+msgstr "Ouvrez la page individuelle ou centrez le graphique sur la personne."
 
 #: resources/views/modules/descendants-chart/form/orientation.phtml:23
 msgctxt "webtrees-descendants-chart"
@@ -244,7 +250,7 @@ msgstr ""
 
 #: src/Configuration.php:336
 msgid "Paternal line (father to son)"
-msgstr ""
+msgstr "Lignée paternelle (de père en fils)"
 
 #: resources/views/modules/components/buttonbar.phtml:25
 msgid "Re center"
@@ -253,6 +259,7 @@ msgstr "Re centrer"
 #: resources/views/modules/descendants-chart/page.phtml:109
 msgid "Select a person in the chart to see the details here."
 msgstr ""
+"Sélectionnez une personne dans le graphique pour en voir les détails ici."
 
 #: resources/views/modules/descendants-chart/form/details.phtml:60
 msgid ""
@@ -261,6 +268,12 @@ msgid ""
 "panel that slides in over the chart. A click then selects a person instead "
 "of opening the chart for them, and the panel offers both actions."
 msgstr ""
+"La sélection d’une personne permet d’afficher ses dates et lieux de "
+"naissance et de décès, ainsi que d’autres informations (définies dans la "
+"section « Autres faits à afficher dans les graphiques ») au sein d’un "
+"panneau qui s’ouvre en surimpression sur le graphique. Un clic permet alors "
+"de sélectionner une personne plutôt que d’ouvrir le graphique qui lui est "
+"consacré ; le panneau propose d’ailleurs ces deux options."
 
 #: resources/views/modules/descendants-chart/form/details.phtml:29
 msgid "Show alternative name of individual"
@@ -271,10 +284,12 @@ msgid ""
 "Show chart for that person, or open the page of a person of the first "
 "generation"
 msgstr ""
+"Afficher le graphique pour cette personne, ou ouvrir la page d'une personne "
+"de la première génération"
 
 #: resources/views/modules/descendants-chart/form/details.phtml:54
 msgid "Show details panel"
-msgstr ""
+msgstr "Afficher le panneau des détails"
 
 #: resources/views/modules/components/buttonbar/help-button.phtml:19
 msgid "Show help"
@@ -291,6 +306,7 @@ msgstr "Afficher les surnoms dans les noms affichés"
 #: resources/views/modules/components/buttonbar/help-button.phtml:24
 msgid "Show the details of the person in the panel"
 msgstr ""
+"Afficher les informations détaillées concernant la personne dans le volet"
 
 #: resources/views/modules/components/buttonbar/fullscreen-button.phtml:18
 msgid "Switch between full screen mode and normal view"
@@ -298,7 +314,7 @@ msgstr "Basculer entre le plein écran et la vue normale"
 
 #: resources/views/modules/components/buttonbar/help-button.phtml:23
 msgid "Tab key"
-msgstr ""
+msgstr "Touche «Tab»"
 
 #: resources/views/modules/descendants-chart/form/display.phtml:48
 msgid ""
@@ -308,6 +324,12 @@ msgid ""
 "inheritance of the mitochondrial DNA. The individual at the top of the chart "
 "is always shown, and a person of unknown sex ends the line."
 msgstr ""
+"La lignée paternelle ne se transmet que du père à ses fils ; c'est la lignée "
+"de transmission du chromosome Y. La lignée maternelle se transmet de la mère "
+"à tous ses enfants, à l'exception des enfants d'un fils ; c'est la lignée de "
+"transmission de l'ADN mitochondrial. La personne située en haut de l'arbre "
+"généalogique est toujours représentée, et une personne de sexe inconnu "
+"marque la fin de la lignée."
 
 #: src/Module/ConfigTrait.php:112
 #, php-format
@@ -346,17 +368,17 @@ msgstr ""
 #: src/Configuration.php:256
 msgctxt "webtrees-descendants-chart"
 msgid "down"
-msgstr ""
+msgstr "vers le bas"
 
 #: src/Configuration.php:253
 msgctxt "webtrees-descendants-chart"
 msgid "left"
-msgstr ""
+msgstr "à gauche"
 
 #: src/Configuration.php:254
 msgctxt "webtrees-descendants-chart"
 msgid "right"
-msgstr ""
+msgstr "à droite"
 
 #: resources/views/modules/descendants-chart/config.phtml:113
 msgid "save"
@@ -365,9 +387,9 @@ msgstr ""
 #: src/Configuration.php:255
 msgctxt "webtrees-descendants-chart"
 msgid "up"
-msgstr ""
+msgstr "vers le haut"
 
 #: resources/views/modules/descendants-chart/page.phtml:67
 msgctxt "webtrees-descendants-chart"
 msgid "view"
-msgstr ""
+msgstr "afficher"
