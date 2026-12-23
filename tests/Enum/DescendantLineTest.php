@@ -102,9 +102,6 @@ final class DescendantLineTest extends TestCase
     #[Test]
     public function backingValuesAreTheWhitelistedWords(): void
     {
-        self::assertSame('all', DescendantLine::All->value);
-        self::assertSame('paternal', DescendantLine::Paternal->value);
-        self::assertSame('maternal', DescendantLine::Maternal->value);
         self::assertSame(
             ['all', 'paternal', 'maternal'],
             array_map(static fn (DescendantLine $line): string => $line->value, DescendantLine::cases()),
