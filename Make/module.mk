@@ -26,7 +26,7 @@ MODULE_NS := DescendantsChart
 SCOPE_NS := DescendantsChartVendor
 
 # The webtrees constraint that release-prepare and release-bump write to composer.json.
-WEBTREES_CONSTRAINT := ~2.2.0
+WEBTREES_CONSTRAINT := ~2.2.7
 
 # The file of the chart library build that marks a finished build. release-bootstrap
 # runs npm ci when it is missing from node_modules/@magicsunday/webtrees-chart-lib/dist/.
