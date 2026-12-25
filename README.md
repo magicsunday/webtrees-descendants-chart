@@ -39,7 +39,7 @@ mitochondrial DNA). The individual at the top is always shown, and a person of u
 
 
 ## Installation
-Requires webtrees 2.2.
+Requires webtrees 2.2.7 or a later 2.2 release.
 
 There are several ways to install the module. The method using [composer](#using-composer) is suitable
 for experienced users, as a developer you can also use [git](#using-git) to get a copy of the repository. For all other users,
