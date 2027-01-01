@@ -17,7 +17,6 @@ use Fisharebest\Webtrees\Family;
 use Fisharebest\Webtrees\I18N;
 use Fisharebest\Webtrees\Individual;
 use Fisharebest\Webtrees\Tree;
-use Illuminate\Support\Collection;
 use MagicSunday\Webtrees\DescendantsChart\Configuration;
 use MagicSunday\Webtrees\DescendantsChart\Model\CoupleNode;
 use MagicSunday\Webtrees\ModuleBase\Facade\RouteAwareDataFacadeTrait;
@@ -151,7 +150,7 @@ final class DataFacade
                     }
 
                     foreach ($family->children() as $child) {
-                        if ($descendantLine->keepsLink($person->sex(), $child->sex())) {
+                        if ($descendantLine->keepsLink($person->sex()->value, $child->sex()->value)) {
                             $children[] = $child;
                         }
                     }
@@ -174,10 +173,9 @@ final class DataFacade
         $sorted = [];
 
         foreach ($couple->getMemberFamilies() as $entry) {
-            $sortedChildren = (new Collection($entry['children']))
-                ->sort($this->birthDateComparator())
-                ->values()
-                ->all();
+            $sortedChildren = $entry['children'];
+
+            usort($sortedChildren, $this->birthDateComparator());
 
             $sorted[] = [
                 'family'      => $entry['family'],
@@ -249,7 +247,7 @@ final class DataFacade
             $children = [];
 
             foreach ($family->children() as $child) {
-                if (!$descendantLine->keepsLink($individual->sex(), $child->sex())) {
+                if (!$descendantLine->keepsLink($individual->sex()->value, $child->sex()->value)) {
                     continue;
                 }
 
@@ -354,7 +352,7 @@ final class DataFacade
             ->setIsAltRtl(TextDirection::isRtl($alternativeName))
             ->setThumbnail($imageProcessor->getHighlightImageUrl())
             ->setSilhouette($imageProcessor->getSilhouetteUrl())
-            ->setSex($individual->sex())
+            ->setSex($individual->sex()->value)
             ->setBirth($dateProcessor->getBirthDate())
             ->setDeath($dateProcessor->getDeathDate())
             ->setTimespan($dateProcessor->getLifetimeDescription($this->lifetimeLabels()))

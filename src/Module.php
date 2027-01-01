@@ -11,10 +11,9 @@ declare(strict_types=1);
 
 namespace MagicSunday\Webtrees\DescendantsChart;
 
-use Aura\Router\Exception\ImmutableProperty;
-use Aura\Router\Exception\RouteAlreadyExists;
-use Fig\Http\Message\RequestMethodInterface;
 use Fisharebest\Webtrees\Auth;
+use Fisharebest\Webtrees\Enums\HttpRequestMethod;
+use Fisharebest\Webtrees\Enums\TextDirection;
 use Fisharebest\Webtrees\I18N;
 use Fisharebest\Webtrees\Individual;
 use Fisharebest\Webtrees\Module\DescendancyChartModule;
@@ -35,6 +34,7 @@ use MagicSunday\Webtrees\ModuleBase\View\SharedViews;
 use Override;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
+use Psr\Http\Server\RequestHandlerInterface;
 
 /**
  * Descendants chart module class.
@@ -43,13 +43,14 @@ use Psr\Http\Message\ServerRequestInterface;
  * @license https://opensource.org/licenses/GPL-3.0 GNU General Public License v3.0
  * @link    https://github.com/magicsunday/webtrees-descendants-chart/
  */
-final class Module extends DescendancyChartModule implements ModuleAssetUrlInterface, ModuleCustomInterface, ModuleConfigInterface
+final class Module extends DescendancyChartModule implements RequestHandlerInterface, ModuleAssetUrlInterface, ModuleCustomInterface, ModuleConfigInterface
 {
     use ModuleCustomTrait;
     use ChartTrait;
     use ConfigTrait;
 
-    public const string ROUTE_DEFAULT = 'webtrees-descendants-chart';
+    // webtrees 2.3 names a route after its controller class.
+    public const string ROUTE_DEFAULT = self::class;
 
     public const string ROUTE_DEFAULT_URL = '/tree/{tree}/webtrees-descendants-chart/{xref}';
 
@@ -101,16 +102,15 @@ final class Module extends DescendancyChartModule implements ModuleAssetUrlInter
      *
      * @return void
      *
-     * @throws ImmutableProperty
-     * @throws RouteAlreadyExists
      */
     #[Override]
     public function boot(): void
     {
+        // The route's controller is this module, which webtrees takes from its container.
+        Registry::container()->set(self::class, $this);
         Registry::routeFactory()
             ->routeMap()
-            ->get(self::ROUTE_DEFAULT, self::ROUTE_DEFAULT_URL, $this)
-            ->allows(RequestMethodInterface::METHOD_POST);
+            ->add(self::ROUTE_DEFAULT_URL, self::class);
 
         View::registerNamespace($this->name(), $this->resourcesFolder() . 'views/');
 
@@ -169,7 +169,7 @@ final class Module extends DescendancyChartModule implements ModuleAssetUrlInter
 
         // Convert POST requests into GET requests for pretty URLs.
         // This also updates the name above the form, which won't get updated if only a POST request is used
-        if ($request->getMethod() === RequestMethodInterface::METHOD_POST) {
+        if ($request->getMethod() === HttpRequestMethod::POST->value) {
             return redirect(
                 route(
                     self::ROUTE_DEFAULT,
@@ -203,7 +203,6 @@ final class Module extends DescendancyChartModule implements ModuleAssetUrlInter
                     'data'          => $this->dataFacade->createTreeStructure($individual),
                     'configuration' => $this->configuration,
                     'chartParams'   => $this->getChartParameters($tree),
-                    'stylesheets'   => $this->getStylesheets(),
                     'javascript'    => $this->assetUrl('js/descendants-chart-' . self::CUSTOM_VERSION . '.min.js'),
                 ]
             );
@@ -250,7 +249,7 @@ final class Module extends DescendancyChartModule implements ModuleAssetUrlInter
     private function getChartParameters(Tree $tree): array
     {
         return [
-            'rtl'              => I18N::direction() === 'rtl',
+            'rtl'              => I18N::textDirection() === TextDirection::RTL,
             'nameAbbreviation' => $this->configuration->getNameAbbreviation()
                 ->resolve($tree->getPreference('SURNAME_TRADITION'))
                 ->value,
